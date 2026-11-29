@@ -3,9 +3,10 @@ using System.Collections.Generic;
 namespace WebScrapingAI;
 
 /// <summary>
-/// Response from <c>GET /selected-multiple</c>. The API returns an outer
-/// wrapper array containing per-page matches concatenated — preserved here
-/// so the shape stays observable (same drift as Go/Java/Python).
+/// Response from <c>GET /selected-multiple</c>. The spec documents one inner
+/// array per requested selector, in request order; the API currently returns a
+/// single inner array with every match in document order (a known server bug).
+/// The shape is preserved verbatim; handle both.
 /// </summary>
 public sealed class SelectedMultipleResult
 {
