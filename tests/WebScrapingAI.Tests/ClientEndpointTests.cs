@@ -338,11 +338,14 @@ public class ClientEndpointTests
     [Fact]
     public async Task AccountAsync_returns_typed_info()
     {
-        var (client, handler) = NewClient(StubHandler.Returning(HttpStatusCode.OK, "{\"email\":\"a@b.c\",\"remaining_api_calls\":500,\"resets_at\":1700000000,\"remaining_concurrency\":10}"));
+        var (client, handler) = NewClient(StubHandler.Returning(HttpStatusCode.OK, "{\"email\":\"a@b.c\",\"remaining_api_calls\":500,\"remaining_monthly_credits\":500,\"remaining_payg_credits\":250,\"remaining_total_credits\":750,\"resets_at\":1700000000,\"remaining_concurrency\":10}"));
         var info = await client.AccountAsync();
 
         info.Email.Should().Be("a@b.c");
         info.RemainingApiCalls.Should().Be(500);
+        info.RemainingMonthlyCredits.Should().Be(500);
+        info.RemainingPaygCredits.Should().Be(250);
+        info.RemainingTotalCredits.Should().Be(750);
         info.ResetsAt.Should().Be(1700000000);
         info.RemainingConcurrency.Should().Be(10);
         ReqUri(handler).AbsolutePath.Should().Be("/account");

@@ -47,6 +47,6 @@ public abstract class CommonRequest
     /// <summary>Return error on redirect on the target page (default false).</summary>
     public bool? ErrorOnRedirect { get; init; }
 
-    /// <summary>Custom JavaScript code to execute on the target page.</summary>
+    /// <summary>Custom JavaScript code to execute on the target page. Only <c>/html</c> runs it; the other endpoints accept and ignore it.</summary>
     public string? JsScript { get; init; }
 }

@@ -45,7 +45,7 @@ internal static class Program
         failed += await Step("account", async () =>
         {
             var info = await client.AccountAsync();
-            return $"email={info.Email} remaining={info.RemainingApiCalls}";
+            return $"email={info.Email} remaining_total={info.RemainingTotalCredits}";
         });
 
         failed += await Step("html", async () =>
@@ -62,7 +62,7 @@ internal static class Program
 
         failed += await Step("selected", async () =>
         {
-            var sel = await client.SelectedAsync(new SelectedRequest { Url = TargetUrl, Selector = "h1", Js = false, Proxy = DatacenterProxy });
+            var sel = await client.SelectedAsync(new SelectedRequest { Url = TargetUrl, Selector = "title", Js = false, Proxy = DatacenterProxy });
             return Preview(RequireNonEmpty(sel, "selected"));
         });
 
@@ -73,7 +73,7 @@ internal static class Program
                 Url = TargetUrl,
                 Js = false,
                 Proxy = DatacenterProxy,
-                Selectors = new[] { "h1", "p" },
+                Selectors = new[] { "title", "p" },
             });
             // The API returns 200 [[]] for mis-encoded selectors, so require a match.
             if (!result.Results.Any(group => group.Count > 0))
