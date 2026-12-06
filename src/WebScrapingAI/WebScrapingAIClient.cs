@@ -115,7 +115,7 @@ public sealed class WebScrapingAIClient : IDisposable
         Require(request.Url, nameof(request.Url));
         var q = CommonParams(request)
             .Set("url", request.Url);
-        // selectors are optional per the API: omitting them returns whole-page HTML.
+        // selectors are required by the API; without them it returns [[]] (billed). Not validated client-side.
         if (request.Selectors is { Count: > 0 }) q.Set("selectors", request.Selectors);
 
         var body = await RequestStringAsync("/selected-multiple", q, cancellationToken).ConfigureAwait(false);

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 
 namespace WebScrapingAI;
@@ -12,6 +13,7 @@ public sealed class AccountInfo
     /// Deprecated: alias of <see cref="RemainingMonthlyCredits"/>, kept for backward
     /// compatibility. Use <see cref="RemainingMonthlyCredits"/> or <see cref="RemainingTotalCredits"/>.
     /// </summary>
+    [Obsolete("Alias of RemainingMonthlyCredits")]
     [JsonPropertyName("remaining_api_calls")]
     public int RemainingApiCalls { get; init; }
 

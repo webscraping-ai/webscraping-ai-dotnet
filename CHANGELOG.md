@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file. The format 
 ## [Unreleased]
 ### Changed
 
+- `SerpSearchInformation.TotalResults` is `[Obsolete]`: the API no longer returns `total_results`, so it is always null. `AccountInfo.RemainingApiCalls` is `[Obsolete]` (alias of `RemainingMonthlyCredits`; deprecated in the API spec). Both are kept for compatibility.
+- Docs: `SelectedMultipleRequest.Selectors` is required; without it the API returns `[[]]` (billed), not the whole page. The client still doesn't validate it.
 - Docs: `CommonRequest.Timeout` max is 25000 ms (larger values are capped), not 30000. `CommonRequest.Proxy` also accepts `auto` (tries datacenter, then residential, then stealth in one request; bills only the tier that worked; not with `CustomProxy`).
 - Docs: `SelectedRequest.Selector` — a missing selector, or one that matches nothing, gets a 400 "Element not found"; the API never returns the whole page.
 - Docs: `DataRequest.Country` has no fixed `us` default. Without it, a page on an Indeed country site (e.g. uk.indeed.com) uses that site's country; everything else uses `us`.

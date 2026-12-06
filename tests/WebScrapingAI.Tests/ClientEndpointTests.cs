@@ -150,7 +150,9 @@ public class ClientEndpointTests
         result.SearchParameters.Page.Should().Be(2);
         result.SearchInformation.OrganicResultsState.Should().Be("Results for exact spelling");
         result.SearchInformation.ShowingResultsFor.Should().BeNull();
+#pragma warning disable CS0618 // obsolete member, still decoded for compatibility
         result.SearchInformation.TotalResults.Should().Be(160000000);
+#pragma warning restore CS0618
         result.OrganicResults.Should().HaveCount(2);
         result.OrganicResults[0].Position.Should().Be(1);
         result.OrganicResults[0].Domain.Should().Be("example.com");
@@ -176,7 +178,9 @@ public class ClientEndpointTests
         Query(handler).Should().Be("api_key=test-key&q=nothing");
         result.OrganicResults.Should().BeEmpty();
         result.RelatedSearches.Should().BeNull();
+#pragma warning disable CS0618 // obsolete member, still decoded for compatibility
         result.SearchInformation.TotalResults.Should().BeNull();
+#pragma warning restore CS0618
         result.Pagination.Next.Should().BeNull();
     }
 
@@ -342,7 +346,9 @@ public class ClientEndpointTests
         var info = await client.AccountAsync();
 
         info.Email.Should().Be("a@b.c");
+#pragma warning disable CS0618 // obsolete member, still decoded for compatibility
         info.RemainingApiCalls.Should().Be(500);
+#pragma warning restore CS0618
         info.RemainingMonthlyCredits.Should().Be(500);
         info.RemainingPaygCredits.Should().Be(250);
         info.RemainingTotalCredits.Should().Be(750);
