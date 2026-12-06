@@ -113,8 +113,8 @@ Console.WriteLine(serp.Pagination.Next);                       // null on the la
 
 `Position` restarts at 1 on every page; the absolute rank is
 `(page - 1) * 10 + Position`. Optional fields (`Snippet`, `Date`,
-`ShowingResultsFor`, `TotalResults`, `RelatedSearches`, `Pagination.Next`) are
-null when the API omits them.
+`ShowingResultsFor`, `RelatedSearches`, `Pagination.Next`) are null when the
+API omits them.
 
 Search from a location and fetch two pages in one call:
 
