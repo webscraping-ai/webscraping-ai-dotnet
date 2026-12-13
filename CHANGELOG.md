@@ -5,12 +5,14 @@ All notable changes to this project will be documented in this file. The format 
 ## [Unreleased]
 ### Changed
 
+- `SerpSearchInformation.TotalResults` is `[Obsolete]`: the API no longer returns `total_results`, so it is always null. `AccountInfo.RemainingApiCalls` is `[Obsolete]` (alias of `RemainingMonthlyCredits`; deprecated in the API spec). Both are kept for compatibility.
+- Docs: `SelectedMultipleRequest.Selectors` is required; without it the API returns `[[]]` (billed), not the whole page. The client still doesn't validate it.
 - Docs: `CommonRequest.Timeout` max is 25000 ms (larger values are capped), not 30000. `CommonRequest.Proxy` also accepts `auto` (tries datacenter, then residential, then stealth in one request; bills only the tier that worked; not with `CustomProxy`).
 - Docs: `SelectedRequest.Selector` — a missing selector, or one that matches nothing, gets a 400 "Element not found"; the API never returns the whole page.
 - Docs: `DataRequest.Country` has no fixed `us` default. Without it, a page on an Indeed country site (e.g. uk.indeed.com) uses that site's country; everything else uses `us`.
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift; values are strings or null. The `/data` example now shows type `book`. `/data` can throw retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `QuestionAsync`/`FieldsAsync` a 500 `ai_unavailable` (not charged). README: `WebScrapingAIException` extends `System.Exception`; the API reference link points to https://webscraping.ai/docs.
 - `samples/Smoke` accepts a 500 `ai_unavailable` from `/data` on a page without a dedicated parser.
-- `AccountInfo` gains `RemainingMonthlyCredits`, `RemainingPaygCredits` and `RemainingTotalCredits` (`long?`); `RemainingApiCalls` is documented as deprecated (alias of the monthly count). Docs: `samples/Smoke` uses `title`/`p` selectors (example.com no longer has an `<h1>`); `SelectedMultipleResult` docs say the spec documents one array per selector while the API currently returns a single inner array (known server bug); `CommonRequest.JsScript` is only run by `/html`.
+- `AccountInfo` gains `RemainingMonthlyCredits`, `RemainingPaygCredits` and `RemainingTotalCredits` (`long?`); `RemainingApiCalls` is documented as deprecated (alias of the monthly count). Docs: `samples/Smoke` uses `title`/`p` selectors (example.com no longer has an `<h1>`); `SelectedMultipleResult` docs say the response holds one array per selector, in request order; `CommonRequest.JsScript` is only run by `/html`.
 
 ## [4.3.0] — 2026-10-24
 ### Added

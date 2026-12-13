@@ -113,8 +113,8 @@ Console.WriteLine(serp.Pagination.Next);                       // null on the la
 
 `Position` restarts at 1 on every page; the absolute rank is
 `(page - 1) * 10 + Position`. Optional fields (`Snippet`, `Date`,
-`ShowingResultsFor`, `TotalResults`, `RelatedSearches`, `Pagination.Next`) are
-null when the API omits them.
+`ShowingResultsFor`, `RelatedSearches`, `Pagination.Next`) are null when the
+API omits them.
 
 Search from a location and fetch two pages in one call:
 
@@ -337,7 +337,7 @@ catch (WebScrapingAIException ex)
 ### Response-shape notes
 
 - **`FieldsAsync`** returns `FieldsResult` whose `.Result` holds the extracted fields under the API's `result` key; every value is a string or null.
-- **`SelectedMultipleAsync`** returns `SelectedMultipleResult` whose `.Results` is `IReadOnlyList<IReadOnlyList<string>>`. The spec documents one inner list per requested selector, in request order; the API currently returns a single inner list with every match in document order (a known server bug). The SDK preserves the shape verbatim; handle both.
+- **`SelectedMultipleAsync`** returns `SelectedMultipleResult` whose `.Results` is `IReadOnlyList<IReadOnlyList<string>>`. It holds one inner list per requested selector, in request order, each with the inner HTML of every element that selector matched (empty when nothing matches). The SDK preserves the shape verbatim.
 
 `QuestionAsync` and `FieldsAsync` can also throw a `ServerException` (HTTP 500) with `error_code` `ai_unavailable` in `ResponseBody` when the AI model is busy. It isn't charged; try again.
 

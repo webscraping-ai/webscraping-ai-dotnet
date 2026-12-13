@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
@@ -99,7 +100,8 @@ public sealed class SerpSearchInformation
     [JsonPropertyName("showing_results_for")]
     public string? ShowingResultsFor { get; init; }
 
-    /// <summary>Estimated total result count, present only when the upstream page reports it.</summary>
+    /// <summary>Estimated total result count. The API no longer returns this field; it is always null.</summary>
+    [Obsolete("The API no longer returns this field; always null.")]
     [JsonPropertyName("total_results")]
     public long? TotalResults { get; init; }
 }

@@ -69,15 +69,16 @@ public class ClientEndpointTests
     [Fact]
     public async Task SelectedMultipleAsync_emits_selectors_without_brackets()
     {
-        var (client, handler) = NewClient(StubHandler.Returning(HttpStatusCode.OK, "[[\"<h1>Example</h1>\",\"<p>x</p>\"]]"));
+        var (client, handler) = NewClient(StubHandler.Returning(HttpStatusCode.OK, "[[\"Example\"],[\"$9.99\"]]"));
         var result = await client.SelectedMultipleAsync(new SelectedMultipleRequest
         {
             Url = "https://example.com",
             Selectors = new[] { "h1", ".price" },
         });
 
-        result.Results.Should().HaveCount(1);
-        result.Results[0].Should().BeEquivalentTo(new[] { "<h1>Example</h1>", "<p>x</p>" });
+        result.Results.Should().HaveCount(2);
+        result.Results[0].Should().Equal("Example");
+        result.Results[1].Should().Equal("$9.99");
 
         ReqUri(handler).AbsolutePath.Should().Be("/selected-multiple");
         var q = Query(handler);
@@ -150,7 +151,9 @@ public class ClientEndpointTests
         result.SearchParameters.Page.Should().Be(2);
         result.SearchInformation.OrganicResultsState.Should().Be("Results for exact spelling");
         result.SearchInformation.ShowingResultsFor.Should().BeNull();
+#pragma warning disable CS0618 // obsolete member, still decoded for compatibility
         result.SearchInformation.TotalResults.Should().Be(160000000);
+#pragma warning restore CS0618
         result.OrganicResults.Should().HaveCount(2);
         result.OrganicResults[0].Position.Should().Be(1);
         result.OrganicResults[0].Domain.Should().Be("example.com");
@@ -176,7 +179,9 @@ public class ClientEndpointTests
         Query(handler).Should().Be("api_key=test-key&q=nothing");
         result.OrganicResults.Should().BeEmpty();
         result.RelatedSearches.Should().BeNull();
+#pragma warning disable CS0618 // obsolete member, still decoded for compatibility
         result.SearchInformation.TotalResults.Should().BeNull();
+#pragma warning restore CS0618
         result.Pagination.Next.Should().BeNull();
     }
 
@@ -342,7 +347,9 @@ public class ClientEndpointTests
         var info = await client.AccountAsync();
 
         info.Email.Should().Be("a@b.c");
+#pragma warning disable CS0618 // obsolete member, still decoded for compatibility
         info.RemainingApiCalls.Should().Be(500);
+#pragma warning restore CS0618
         info.RemainingMonthlyCredits.Should().Be(500);
         info.RemainingPaygCredits.Should().Be(250);
         info.RemainingTotalCredits.Should().Be(750);

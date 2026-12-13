@@ -35,10 +35,10 @@ public class ClientValidationTests
     }
 
     [Fact]
-    public async Task SelectedMultipleAsync_allows_missing_selectors()
+    public async Task SelectedMultipleAsync_does_not_validate_missing_selectors()
     {
-        // selectors are optional per the API: omitting them returns whole-page HTML.
-        var handler = StubHandler.Returning(System.Net.HttpStatusCode.OK, "[[\"<h1>x</h1>\"]]");
+        // selectors are required by the API (without them it returns a billed [[]]), but the client doesn't check them.
+        var handler = StubHandler.Returning(System.Net.HttpStatusCode.OK, "[[]]");
         var client = new WebScrapingAIClient(new WebScrapingAIClientOptions { ApiKey = "k", HttpHandler = handler });
         await client.SelectedMultipleAsync(new SelectedMultipleRequest { Url = "https://example.com" });
         handler.Requests[0].RequestUri!.Query.Should().NotContain("selectors=");
