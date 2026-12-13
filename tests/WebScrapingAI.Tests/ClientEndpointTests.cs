@@ -69,15 +69,16 @@ public class ClientEndpointTests
     [Fact]
     public async Task SelectedMultipleAsync_emits_selectors_without_brackets()
     {
-        var (client, handler) = NewClient(StubHandler.Returning(HttpStatusCode.OK, "[[\"<h1>Example</h1>\",\"<p>x</p>\"]]"));
+        var (client, handler) = NewClient(StubHandler.Returning(HttpStatusCode.OK, "[[\"Example\"],[\"$9.99\"]]"));
         var result = await client.SelectedMultipleAsync(new SelectedMultipleRequest
         {
             Url = "https://example.com",
             Selectors = new[] { "h1", ".price" },
         });
 
-        result.Results.Should().HaveCount(1);
-        result.Results[0].Should().BeEquivalentTo(new[] { "<h1>Example</h1>", "<p>x</p>" });
+        result.Results.Should().HaveCount(2);
+        result.Results[0].Should().Equal("Example");
+        result.Results[1].Should().Equal("$9.99");
 
         ReqUri(handler).AbsolutePath.Should().Be("/selected-multiple");
         var q = Query(handler);

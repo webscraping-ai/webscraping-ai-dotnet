@@ -337,7 +337,7 @@ catch (WebScrapingAIException ex)
 ### Response-shape notes
 
 - **`FieldsAsync`** returns `FieldsResult` whose `.Result` holds the extracted fields under the API's `result` key; every value is a string or null.
-- **`SelectedMultipleAsync`** returns `SelectedMultipleResult` whose `.Results` is `IReadOnlyList<IReadOnlyList<string>>`. It holds one inner list per requested selector, in request order, each with the HTML of every element that selector matched. The SDK preserves the shape verbatim.
+- **`SelectedMultipleAsync`** returns `SelectedMultipleResult` whose `.Results` is `IReadOnlyList<IReadOnlyList<string>>`. It holds one inner list per requested selector, in request order, each with the inner HTML of every element that selector matched (empty when nothing matches). The SDK preserves the shape verbatim.
 
 `QuestionAsync` and `FieldsAsync` can also throw a `ServerException` (HTTP 500) with `error_code` `ai_unavailable` in `ResponseBody` when the AI model is busy. It isn't charged; try again.
 
