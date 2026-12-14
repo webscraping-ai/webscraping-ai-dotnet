@@ -357,7 +357,7 @@ new WebScrapingAIClientOptions
 ## Targets
 
 - `netstandard2.0` — covers .NET Framework 4.6.1+, Mono, Xamarin, Unity, every modern .NET.
-- `net8.0` — current LTS; enables nullable annotations and modern BCL features at the call site.
+- `net8.0` — enables nullable annotations and modern BCL features at the call site. .NET 8 reached end of support in November 2026; replacing this target with a supported LTS is pending.
 
 ## Smoke test
 
