@@ -85,8 +85,9 @@ or an id from `SerpLocationsAsync`; an unknown name is a 400 (not billed).
 the current culture. `Pages` (1–3) fetches consecutive pages, starting at
 `Page`, as one de-duplicated list: `Position` counts through the combined list
 and each result gets a `Page`. A run that would go past page 3 stops there and
-is billed for the pages returned; `Pagination.PagesCapped` is then `true`. Which location options can be combined and the
-upper bounds are checked by the server (a 400, not billed).
+is billed for the pages returned; `Pagination.PagesCapped` is then `true`.
+Which location options can be combined, `Page` above 3 and `Radius` above 1000
+are checked by the server (a 400, not billed).
 
 A blank or whitespace-only `Q` throws `ArgumentException`; `Page`, `Pages` or
 `Radius` below 1 and a NaN or infinite `Lat`/`Lon` throw
