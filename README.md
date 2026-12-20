@@ -70,8 +70,9 @@ Console.WriteLine(result.Result?["price"]);
 
 `SerpAsync` returns parsed Google results for a query. It is query-shaped, not
 URL-shaped: `SerpRequest` takes `Q` (required), `Engine` (`google`, the
-default), `Gl` (country), `Hl` (language, default `en`), `Page` (1–100, 10
-results per page; the server rejects values above 100 with a 400), `Pages`,
+default), `Gl` (country), `Hl` (language, default `en`), `Page` (1–3, 10
+results per page; Google requires sign-in beyond page 3, so the server rejects
+values above 3 with a 400, not billed), `Pages`,
 and the location options `Location`, `Uule`, `Lat`/`Lon` and `Radius`
 (meters, 1–1000).
 
@@ -81,9 +82,10 @@ stay consistent. `Gl` defaults to the location's country (otherwise `us`).
 `Location` takes a name such as `Austin,Texas,United States` or `Austin, TX`,
 or an id from `SerpLocationsAsync`; an unknown name is a 400 (not billed).
 `Lat`/`Lon` are sent as plain decimals (at most 7 fractional digits) whatever
-the current culture. `Pages` (1–5) fetches consecutive pages, starting at
+the current culture. `Pages` (1–3) fetches consecutive pages, starting at
 `Page`, as one de-duplicated list: `Position` counts through the combined list
-and each result gets a `Page`. Which location options can be combined and the
+and each result gets a `Page`. A run that would go past page 3 stops there and
+is billed for the pages returned; `Pagination.PagesCapped` is then `true`. Which location options can be combined and the
 upper bounds are checked by the server (a 400, not billed).
 
 A blank or whitespace-only `Q` throws `ArgumentException`; `Page`, `Pages` or
@@ -108,7 +110,7 @@ foreach (var r in serp.OrganicResults)
     Console.WriteLine($"{r.Position}. {r.Title} — {r.Link}");
 }
 Console.WriteLine(serp.SearchInformation.OrganicResultsState); // e.g. "Results for exact spelling"
-Console.WriteLine(serp.Pagination.Next);                       // null on the last page
+Console.WriteLine(serp.Pagination.Next);                       // null on the last page and after page 3
 ```
 
 `Position` restarts at 1 on every page; the absolute rank is
@@ -137,7 +139,8 @@ foreach (var r in local.OrganicResults)
 The location fields of `SearchParameters` (`Pages`, `LocationRequested`,
 `LocationUsed`, `Lat`, `Lon`, `Radius`), `SerpOrganicResult.Page` and
 `Pagination.PagesReturned` are null when the API omits them (`Pages`, `Page`
-and `PagesReturned` appear only when `Pages` is above 1). `LocationUsed` is the
+and `PagesReturned` appear only when `Pages` is above 1). `Pagination.PagesCapped`
+is `true` when the run stopped at page 3 and null otherwise. `LocationUsed` is the
 matched location's canonical name (or the `Gl` capital's when no location was
 given) and is null for `Lat`/`Lon` searches; `Lat`/`Lon` are echoed on almost
 every response.

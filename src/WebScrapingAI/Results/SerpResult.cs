@@ -157,7 +157,10 @@ public sealed class SerpPagination
     [JsonPropertyName("current")]
     public int Current { get; init; }
 
-    /// <summary>The next page number. Null when no further page is offered.</summary>
+    /// <summary>
+    /// The next page number. Null when no further page is offered and after page 3, beyond which Google
+    /// requires sign-in.
+    /// </summary>
     [JsonPropertyName("next")]
     public int? Next { get; init; }
 
@@ -167,4 +170,11 @@ public sealed class SerpPagination
     /// </summary>
     [JsonPropertyName("pages_returned")]
     public int? PagesReturned { get; init; }
+
+    /// <summary>
+    /// True when <c>Page + Pages - 1</c> went past page 3, where Google requires sign-in, so the run stopped
+    /// at page 3. Null when the API omits it (the run was not capped).
+    /// </summary>
+    [JsonPropertyName("pages_capped")]
+    public bool? PagesCapped { get; init; }
 }
