@@ -83,9 +83,9 @@ or an id from `SerpLocationsAsync`; an unknown name is a 400 (not billed).
 `Lat`/`Lon` are sent as plain decimals (at most 7 fractional digits) whatever
 the current culture. `Pages` fetches consecutive pages, starting at
 `Page`, as one de-duplicated list: `Position` counts through the combined list
-and each result gets a `Page`. Which location options can be combined and the
-upper bounds (see the [API docs](https://webscraping.ai/docs#serp)) are
-checked by the server. The API may stop a `Pages` run early;
+and each result gets a `Page`. Which location options can be combined is
+checked by the server (a 400, not billed); the page limits are in the
+[API docs](https://webscraping.ai/docs#serp). The API may stop a `Pages` run early;
 `Pagination.PagesCapped` is `true` when it stopped at its page limit.
 
 A blank or whitespace-only `Q` throws `ArgumentException`; `Page`, `Pages` or
