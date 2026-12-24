@@ -14,22 +14,40 @@ jobs:
   test:
     name: test (${{ matrix.os }}, .NET ${{ matrix.dotnet }})
     runs-on: ${{ matrix.os }}
+    # The runner images ship several .NET SDKs and runtimes (8 through 11), so
+    # installing one SDK doesn't decide what the tests run on: the newest SDK
+    # builds, and the net8.0 test host would run on the preinstalled .NET 8.
+    # Each job pins its SDK with global.json and builds the test project for
+    # the matching TFM (TestTargetFramework), so the tests really run on that
+    # runtime. The library is built as shipped (netstandard2.0;net8.0) and the
+    # tests consume its net8.0 asset, as a .NET 10 app would.
+    env:
+      TestTargetFramework: ${{ matrix.tfm }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        dotnet: ["8.0.x", "10.0.x"]
+        # .NET 11 (STS) is left out for now: on 11.0.1, System.Uri drops trailing
+        # %20 from a query that also has percent-encoded non-ASCII bytes, which
+        # fails the DataEndpointTests wire-format tests. See the PR that added this.
         include:
-          # Cross-OS smoke check on a single SDK; full matrix lives on Linux.
+          - os: ubuntu-latest
+            dotnet: "10.0.x"
+            tfm: net10.0
+          # Cross-OS smoke check on the LTS SDK.
           - os: macos-latest
             dotnet: "10.0.x"
+            tfm: net10.0
           - os: windows-latest
             dotnet: "10.0.x"
+            tfm: net10.0
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
+        id: setup-dotnet
         with:
           dotnet-version: ${{ matrix.dotnet }}
+      - name: Pin SDK
+        run: dotnet new globaljson --sdk-version "${{ steps.setup-dotnet.outputs.dotnet-version }}" --force
       - name: Restore
         run: dotnet restore
       - name: Build
