@@ -38,8 +38,9 @@ public sealed class SerpRequest
     /// Number of consecutive results pages to fetch in one call, starting at <see cref="Page"/>
     /// (default 1). Duplicates across pages are removed, <see cref="SerpOrganicResult.Position"/>
     /// counts through the combined list and each result gets a <see cref="SerpOrganicResult.Page"/>.
-    /// Billed per results page returned. Values below 1 throw <see cref="System.ArgumentOutOfRangeException"/>;
-    /// the server checks the range and may stop the run early (<see cref="SerpPagination.PagesCapped"/>).
+    /// Billed per results page returned. Values below 1 throw <see cref="System.ArgumentOutOfRangeException"/>.
+    /// A run can return fewer pages (<see cref="SerpPagination.PagesReturned"/>); a run past the API's page
+    /// limit is cut short, not rejected (<see cref="SerpPagination.PagesCapped"/>).
     /// </summary>
     public int? Pages { get; init; }
 
