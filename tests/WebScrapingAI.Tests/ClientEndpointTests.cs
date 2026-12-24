@@ -247,7 +247,7 @@ public class ClientEndpointTests
     }
 
     [Fact]
-    public async Task Serp_DecodesPagesCappedAtPage3()
+    public async Task Serp_DecodesPagesCapped()
     {
         const string body = "{\"organic_results\":[],\"pagination\":{\"current\":2,\"pages_returned\":2,\"pages_capped\":true}}";
         var (client, handler) = NewClient(StubHandler.Returning(HttpStatusCode.OK, body, "application/json"));

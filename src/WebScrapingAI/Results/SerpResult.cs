@@ -158,8 +158,7 @@ public sealed class SerpPagination
     public int Current { get; init; }
 
     /// <summary>
-    /// The next page number. Null when no further page is offered and after page 3, beyond which Google
-    /// requires sign-in.
+    /// The next page number. Null when no further page is offered, including past the API's page limit.
     /// </summary>
     [JsonPropertyName("next")]
     public int? Next { get; init; }
@@ -172,8 +171,8 @@ public sealed class SerpPagination
     public int? PagesReturned { get; init; }
 
     /// <summary>
-    /// True when <c>Page + Pages - 1</c> went past page 3, where Google requires sign-in, so the run stopped
-    /// at page 3. Null when the API omits it (the run was not capped).
+    /// True when the API stopped the run at its page limit (see https://webscraping.ai/docs#serp). Null when
+    /// the API omits it (the run was not capped).
     /// </summary>
     [JsonPropertyName("pages_capped")]
     public bool? PagesCapped { get; init; }

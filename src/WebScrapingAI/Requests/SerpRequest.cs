@@ -29,19 +29,17 @@ public sealed class SerpRequest
     public string? Hl { get; init; }
 
     /// <summary>
-    /// Results page number, 1 to 3 (default 1, 10 results per page). Values below 1 throw
-    /// <see cref="System.ArgumentOutOfRangeException"/>. Google requires sign-in beyond page 3, so the server
-    /// rejects a page above 3 with a 400 (not billed).
+    /// Results page number, starting at 1 (default 1, 10 results per page). Values below 1 throw
+    /// <see cref="System.ArgumentOutOfRangeException"/>. The server checks the upper limit (a 400, not billed).
     /// </summary>
     public int? Page { get; init; }
 
     /// <summary>
     /// Number of consecutive results pages to fetch in one call, starting at <see cref="Page"/>
-    /// (1–3, default 1). Duplicates across pages are removed, <see cref="SerpOrganicResult.Position"/>
+    /// (default 1). Duplicates across pages are removed, <see cref="SerpOrganicResult.Position"/>
     /// counts through the combined list and each result gets a <see cref="SerpOrganicResult.Page"/>.
-    /// Billed per results page returned. A run that would go past page 3, where Google requires sign-in,
-    /// stops there (<see cref="SerpPagination.PagesCapped"/>). Values below 1 throw
-    /// <see cref="System.ArgumentOutOfRangeException"/>; the server checks the range.
+    /// Billed per results page returned. Values below 1 throw <see cref="System.ArgumentOutOfRangeException"/>;
+    /// the server checks the range and may stop the run early (<see cref="SerpPagination.PagesCapped"/>).
     /// </summary>
     public int? Pages { get; init; }
 

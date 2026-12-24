@@ -13,8 +13,8 @@ All notable changes to this project will be documented in this file. The format 
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift; values are strings or null. The `/data` example now shows type `book`. `/data` can throw retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `QuestionAsync`/`FieldsAsync` a 500 `ai_unavailable` (not charged). README: `WebScrapingAIException` extends `System.Exception`; the API reference link points to https://webscraping.ai/docs.
 - `samples/Smoke` accepts a 500 `ai_unavailable` from `/data` on a page without a dedicated parser.
 - `AccountInfo` gains `RemainingMonthlyCredits`, `RemainingPaygCredits` and `RemainingTotalCredits` (`long?`); `RemainingApiCalls` is documented as deprecated (alias of the monthly count). Docs: `samples/Smoke` uses `title`/`p` selectors (example.com no longer has an `<h1>`); `SelectedMultipleResult` docs say the response holds one array per selector, in request order; `CommonRequest.JsScript` is only run by `/html`.
-- Docs: `SerpRequest.Page` is 1–3, not 1–100. Google requires sign-in beyond page 3, so the server rejects a higher `Page` with a 400 (not billed). `Pages` is 1–3: a run that would go past page 3 stops there and is billed for the pages returned. No client-side range checks.
-- `SerpPagination.PagesCapped` (`pages_capped`): `true` when the run stopped at page 3, null otherwise. `Next` is also null after page 3.
+- Docs: `SerpRequest.Page`/`Pages` no longer state numeric limits (the old 1–100 and 1–5 were wrong); the current limits are in the API docs (https://webscraping.ai/docs#serp).
+- `SerpPagination.PagesCapped` (`pages_capped`): `true` when the API stopped a `Pages` run at its page limit, null otherwise.
 
 ## [4.3.0] — 2026-10-24
 ### Added
