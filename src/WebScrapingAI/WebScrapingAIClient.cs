@@ -292,6 +292,26 @@ public sealed class WebScrapingAIClient : IDisposable
 
     // ---------- internals ----------
 
+    // Every query value is already escaped with Uri.EscapeDataString, so the
+    // query must reach the wire exactly as built. On .NET 11, System.Uri's
+    // default parsing drops trailing %20 from a query that also holds
+    // percent-encoded non-ASCII bytes (e.g. "?url=%C3%BC%20%20" becomes
+    // "?url=%C3%BC"), so on .NET builds an http(s) URL keeps its path and
+    // query uncanonicalised. Anything else (e.g. a relative BaseUrl used with
+    // an HttpClient.BaseAddress) gets the default parsing, as
+    // HttpRequestMessage(string) would do.
+    internal static Uri CreateRequestUri(string url)
+    {
+#if NET
+        if ((url.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || url.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+            && Uri.TryCreate(url, new UriCreationOptions { DangerousDisablePathAndQueryCanonicalization = true }, out var exact))
+        {
+            return exact;
+        }
+#endif
+        return new Uri(url, UriKind.RelativeOrAbsolute);
+    }
+
     private async Task<string> RequestStringAsync(string path, QueryEncoder query, CancellationToken cancellationToken)
     {
         // api_key is prepended by concatenating encoded strings rather than
@@ -305,7 +325,7 @@ public sealed class WebScrapingAIClient : IDisposable
 
         var url = _options.BaseUrl + path + "?" + fullQuery;
 
-        using var message = new HttpRequestMessage(HttpMethod.Get, url);
+        using var message = new HttpRequestMessage(HttpMethod.Get, CreateRequestUri(url));
         message.Headers.UserAgent.ParseAdd(_options.UserAgent);
         message.Headers.Accept.ParseAdd("application/json, text/html, */*");
 

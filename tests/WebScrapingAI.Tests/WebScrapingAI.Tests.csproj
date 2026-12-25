@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- CI sets TestTargetFramework (net10.0, ...) so each job runs the tests on its own runtime. -->
-    <TestTargetFramework Condition="'$(TestTargetFramework)' == ''">net8.0</TestTargetFramework>
+    <!-- CI sets TestTargetFramework (net10.0, net11.0) so each job runs the tests on its own runtime. -->
+    <TestTargetFramework Condition="'$(TestTargetFramework)' == ''">net10.0</TestTargetFramework>
     <TargetFramework>$(TestTargetFramework)</TargetFramework>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <RootNamespace>WebScrapingAI.Tests</RootNamespace>
-    <!-- Allow the test host to run on a newer major runtime locally when .NET 8 isn't installed.
+    <!-- Allow the test host to run on a newer major runtime locally when .NET 10 isn't installed.
          CI installs every runtime in the matrix so this is a no-op there. -->
     <RollForward>Major</RollForward>
   </PropertyGroup>
