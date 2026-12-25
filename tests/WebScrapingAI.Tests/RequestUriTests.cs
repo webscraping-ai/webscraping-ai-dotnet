@@ -1,3 +1,4 @@
+using System;
 using FluentAssertions;
 using Xunit;
 
@@ -26,6 +27,17 @@ public class RequestUriTests
         var uri = WebScrapingAIClient.CreateRequestUri(baseAndPath, "api_key=k&url=%C3%BC%20%20");
 
         uri.PathAndQuery.Should().Be(expectedPathAndQuery);
+    }
+
+    [Fact]
+    public void Ordinary_query_keeps_a_normally_parsed_uri()
+    {
+        var uri = WebScrapingAIClient.CreateRequestUri("https://api.webscraping.ai/html", "api_key=k&url=https%3A%2F%2Fexample.com%2F");
+
+        // A Uri created without canonicalisation throws from GetComponents on Path/Query.
+        uri.GetComponents(UriComponents.PathAndQuery, UriFormat.UriEscaped)
+            .Should().Be("/html?api_key=k&url=https%3A%2F%2Fexample.com%2F");
+        uri.Should().Be(new Uri("https://api.webscraping.ai/html?api_key=k&url=https%3A%2F%2Fexample.com%2F"));
     }
 
     [Fact]

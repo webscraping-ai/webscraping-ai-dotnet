@@ -296,22 +296,25 @@ public sealed class WebScrapingAIClient : IDisposable
     // query must reach the wire exactly as built. On .NET 11, System.Uri's
     // default parsing drops trailing %20 from a query that also holds
     // percent-encoded non-ASCII bytes (e.g. "?url=%C3%BC%20%20" becomes
-    // "?url=%C3%BC"). So on .NET builds the base URL and path (which come
-    // from the user's BaseUrl and may need escaping) are parsed normally, and
-    // the encoded query is appended with path and query canonicalisation
-    // turned off. Anything that isn't an absolute http(s) URL gets the default
-    // parsing, as HttpRequestMessage(string) would do.
+    // "?url=%C3%BC"). Only when default parsing changed the query is the Uri
+    // rebuilt from the normally parsed (escaped) base URL and path plus the
+    // encoded query, with path and query canonicalisation turned off. Every
+    // other request keeps an ordinary Uri, so handlers that inspect
+    // RequestUri see what they always did.
     internal static Uri CreateRequestUri(string baseAndPath, string query)
     {
+        var normal = new Uri(baseAndPath + "?" + query, UriKind.RelativeOrAbsolute);
 #if NET
-        if (Uri.TryCreate(baseAndPath, UriKind.Absolute, out var parsed)
-            && (parsed.Scheme == Uri.UriSchemeHttps || parsed.Scheme == Uri.UriSchemeHttp)
-            && Uri.TryCreate(parsed.AbsoluteUri + "?" + query, new UriCreationOptions { DangerousDisablePathAndQueryCanonicalization = true }, out var exact))
+        if (normal.IsAbsoluteUri
+            && (normal.Scheme == Uri.UriSchemeHttps || normal.Scheme == Uri.UriSchemeHttp)
+            && baseAndPath.IndexOfAny(new[] { '?', '#' }) < 0
+            && !string.Equals(normal.Query, "?" + query, StringComparison.Ordinal)
+            && Uri.TryCreate(normal.GetLeftPart(UriPartial.Path) + "?" + query, new UriCreationOptions { DangerousDisablePathAndQueryCanonicalization = true }, out var exact))
         {
             return exact;
         }
 #endif
-        return new Uri(baseAndPath + "?" + query, UriKind.RelativeOrAbsolute);
+        return normal;
     }
 
     private async Task<string> RequestStringAsync(string path, QueryEncoder query, CancellationToken cancellationToken)
