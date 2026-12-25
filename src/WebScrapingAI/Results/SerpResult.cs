@@ -157,7 +157,9 @@ public sealed class SerpPagination
     [JsonPropertyName("current")]
     public int Current { get; init; }
 
-    /// <summary>The next page number. Null when no further page is offered.</summary>
+    /// <summary>
+    /// The next page number. Null when no further page is offered, including past the API's page limit.
+    /// </summary>
     [JsonPropertyName("next")]
     public int? Next { get; init; }
 
@@ -167,4 +169,11 @@ public sealed class SerpPagination
     /// </summary>
     [JsonPropertyName("pages_returned")]
     public int? PagesReturned { get; init; }
+
+    /// <summary>
+    /// True when the API stopped the run at its page limit (see https://webscraping.ai/docs#serp). Null when
+    /// the API omits it (the run was not capped).
+    /// </summary>
+    [JsonPropertyName("pages_capped")]
+    public bool? PagesCapped { get; init; }
 }
