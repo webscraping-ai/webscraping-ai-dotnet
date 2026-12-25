@@ -30,16 +30,17 @@ public sealed class SerpRequest
 
     /// <summary>
     /// Results page number, starting at 1 (default 1, 10 results per page). Values below 1 throw
-    /// <see cref="System.ArgumentOutOfRangeException"/>. The server rejects a page above 100 with a 400 (not billed).
+    /// <see cref="System.ArgumentOutOfRangeException"/>. The server checks the upper limit (a 400, not billed).
     /// </summary>
     public int? Page { get; init; }
 
     /// <summary>
     /// Number of consecutive results pages to fetch in one call, starting at <see cref="Page"/>
-    /// (1–5, default 1). Duplicates across pages are removed, <see cref="SerpOrganicResult.Position"/>
+    /// (default 1). Duplicates across pages are removed, <see cref="SerpOrganicResult.Position"/>
     /// counts through the combined list and each result gets a <see cref="SerpOrganicResult.Page"/>.
-    /// Billed per results page returned. Values below 1 throw <see cref="System.ArgumentOutOfRangeException"/>;
-    /// the server rejects values above 5, or <c>Page + Pages - 1</c> above 100, with a 400 (not billed).
+    /// Billed per results page returned. Values below 1 throw <see cref="System.ArgumentOutOfRangeException"/>.
+    /// A run can return fewer pages (<see cref="SerpPagination.PagesReturned"/>); a run past the API's page
+    /// limit is cut short, not rejected (<see cref="SerpPagination.PagesCapped"/>).
     /// </summary>
     public int? Pages { get; init; }
 

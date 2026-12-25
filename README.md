@@ -70,8 +70,8 @@ Console.WriteLine(result.Result?["price"]);
 
 `SerpAsync` returns parsed Google results for a query. It is query-shaped, not
 URL-shaped: `SerpRequest` takes `Q` (required), `Engine` (`google`, the
-default), `Gl` (country), `Hl` (language, default `en`), `Page` (1–100, 10
-results per page; the server rejects values above 100 with a 400), `Pages`,
+default), `Gl` (country), `Hl` (language, default `en`), `Page` (results page
+to fetch, 10 results per page), `Pages`,
 and the location options `Location`, `Uule`, `Lat`/`Lon` and `Radius`
 (meters, 1–1000).
 
@@ -81,10 +81,12 @@ stay consistent. `Gl` defaults to the location's country (otherwise `us`).
 `Location` takes a name such as `Austin,Texas,United States` or `Austin, TX`,
 or an id from `SerpLocationsAsync`; an unknown name is a 400 (not billed).
 `Lat`/`Lon` are sent as plain decimals (at most 7 fractional digits) whatever
-the current culture. `Pages` (1–5) fetches consecutive pages, starting at
+the current culture. `Pages` fetches consecutive pages, starting at
 `Page`, as one de-duplicated list: `Position` counts through the combined list
-and each result gets a `Page`. Which location options can be combined and the
-upper bounds are checked by the server (a 400, not billed).
+and each result gets a `Page`. Which location options can be combined is
+checked by the server (a 400, not billed); the page limits are in the
+[API docs](https://webscraping.ai/docs#serp). The API may stop a `Pages` run early;
+`Pagination.PagesCapped` is `true` when it stopped at its page limit.
 
 A blank or whitespace-only `Q` throws `ArgumentException`; `Page`, `Pages` or
 `Radius` below 1 and a NaN or infinite `Lat`/`Lon` throw

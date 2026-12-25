@@ -243,6 +243,20 @@ public class ClientEndpointTests
         result.SearchParameters.Lon.Should().Be(-0.5);
         result.OrganicResults[0].Page.Should().BeNull();
         result.Pagination.PagesReturned.Should().BeNull();
+        result.Pagination.PagesCapped.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Serp_DecodesPagesCapped()
+    {
+        const string body = "{\"organic_results\":[],\"pagination\":{\"current\":2,\"pages_returned\":2,\"pages_capped\":true}}";
+        var (client, handler) = NewClient(StubHandler.Returning(HttpStatusCode.OK, body, "application/json"));
+        var result = await client.SerpAsync(new SerpRequest { Q = "coffee", Page = 2, Pages = 3 });
+
+        Query(handler).Should().Contain("page=2").And.Contain("pages=3");
+        result.Pagination.PagesCapped.Should().BeTrue();
+        result.Pagination.Next.Should().BeNull();
+        result.Pagination.PagesReturned.Should().Be(2);
     }
 
     [Theory]
