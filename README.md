@@ -7,7 +7,7 @@ Official .NET client for the [WebScraping.AI](https://webscraping.ai) API —
 web scraping with Chromium JavaScript rendering, rotating
 datacenter/residential/stealth proxies, and AI-powered question answering and
 structured field extraction on any page. Async, zero runtime dependencies,
-multi-targets `netstandard2.0` and `net8.0`. See the
+multi-targets `netstandard2.0` and `net10.0`. See the
 [API documentation](https://webscraping.ai/docs) for the full parameter reference.
 
 ## Install
@@ -359,7 +359,7 @@ new WebScrapingAIClientOptions
 ## Targets
 
 - `netstandard2.0` — covers .NET Framework 4.6.1+, Mono, Xamarin, Unity, every modern .NET.
-- `net8.0` — enables nullable annotations and modern BCL features at the call site. .NET 8 reached end of support in November 2026; replacing this target with a supported LTS is pending.
+- `net10.0` — enables nullable annotations and modern BCL features at the call site. Apps on .NET 10 or newer use this build; older .NET versions (including the end-of-life .NET 8 and 9) fall back to the `netstandard2.0` build, which brings in the System.Text.Json 11 package and its "not supported on net8.0/net9.0" build warning (`SuppressTfmSupportBuildWarnings` silences it).
 
 ## Smoke test
 

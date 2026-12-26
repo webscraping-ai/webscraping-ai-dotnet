@@ -292,6 +292,31 @@ public sealed class WebScrapingAIClient : IDisposable
 
     // ---------- internals ----------
 
+    // Every query value is already escaped with Uri.EscapeDataString, so the
+    // query must reach the wire exactly as built. On .NET 11, System.Uri's
+    // default parsing drops trailing %20 from a query that also holds
+    // percent-encoded non-ASCII bytes (e.g. "?url=%C3%BC%20%20" becomes
+    // "?url=%C3%BC"). Only when default parsing changed the query is the Uri
+    // rebuilt from the normally parsed (escaped) base URL and path plus the
+    // encoded query, with path and query canonicalisation turned off. Every
+    // other request keeps an ordinary Uri, so handlers that inspect
+    // RequestUri see what they always did.
+    internal static Uri CreateRequestUri(string baseAndPath, string query)
+    {
+        var normal = new Uri(baseAndPath + "?" + query, UriKind.RelativeOrAbsolute);
+#if NET
+        if (normal.IsAbsoluteUri
+            && (normal.Scheme == Uri.UriSchemeHttps || normal.Scheme == Uri.UriSchemeHttp)
+            && baseAndPath.IndexOfAny(new[] { '?', '#' }) < 0
+            && !string.Equals(normal.Query, "?" + query, StringComparison.Ordinal)
+            && Uri.TryCreate(normal.GetLeftPart(UriPartial.Path) + "?" + query, new UriCreationOptions { DangerousDisablePathAndQueryCanonicalization = true }, out var exact))
+        {
+            return exact;
+        }
+#endif
+        return normal;
+    }
+
     private async Task<string> RequestStringAsync(string path, QueryEncoder query, CancellationToken cancellationToken)
     {
         // api_key is prepended by concatenating encoded strings rather than
@@ -303,9 +328,7 @@ public sealed class WebScrapingAIClient : IDisposable
         var rest = query.Encode();
         var fullQuery = string.IsNullOrEmpty(rest) ? apiKeySegment : apiKeySegment + "&" + rest;
 
-        var url = _options.BaseUrl + path + "?" + fullQuery;
-
-        using var message = new HttpRequestMessage(HttpMethod.Get, url);
+        using var message = new HttpRequestMessage(HttpMethod.Get, CreateRequestUri(_options.BaseUrl + path, fullQuery));
         message.Headers.UserAgent.ParseAdd(_options.UserAgent);
         message.Headers.Accept.ParseAdd("application/json, text/html, */*");
 
