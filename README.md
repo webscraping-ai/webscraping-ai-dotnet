@@ -73,7 +73,7 @@ URL-shaped: `SerpRequest` takes `Q` (required), `Engine` (`google`, the
 default), `Gl` (country), `Hl` (language, default `en`), `Page` (results page
 to fetch, 10 results per page), `Pages`,
 and the location options `Location`, `Uule`, `Lat`/`Lon` and `Radius`
-(meters, 1–1000).
+(meters).
 
 Every search runs from one fixed location: `Location`, `Lat` + `Lon`, or
 `Uule`, otherwise the capital of the `Gl` country, so repeats and later pages
@@ -146,10 +146,10 @@ every response.
 
 #### Looking up locations
 
-`SerpLocationsAsync` finds names for `Location`: up to 10 matches, most
+`SerpLocationsAsync` finds names for `Location`, most
 populous first. It is free and needs no API key on the server. `Q` is part of a
 location name (English names, e.g. `petersburg`; without it the most populous
-locations come back) and `Limit` caps the count (1–10; below 1 throws
+locations come back) and `Limit` caps the count (default 10; below 1 throws
 `ArgumentOutOfRangeException`). Pass a result's `CanonicalName` (or `Id`) as
 `Location`.
 

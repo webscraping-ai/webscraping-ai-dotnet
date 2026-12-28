@@ -13,13 +13,13 @@ public abstract class CommonRequest
     /// <summary>HTTP headers to pass to the target page.</summary>
     public IReadOnlyDictionary<string, string>? Headers { get; init; }
 
-    /// <summary>Maximum web page retrieval time in ms (default 10000, max 25000; larger values are capped).</summary>
+    /// <summary>Maximum web page retrieval time in ms (default 10000; the API caps larger values, see https://webscraping.ai/docs).</summary>
     public int? Timeout { get; init; }
 
     /// <summary>Execute on-page JavaScript using a headless browser (default true).</summary>
     public bool? Js { get; init; }
 
-    /// <summary>Maximum JavaScript rendering time in ms (default 2000, max 20000).</summary>
+    /// <summary>Maximum JavaScript rendering time in ms (default 2000).</summary>
     public int? JsTimeout { get; init; }
 
     /// <summary>CSS selector to wait for before returning the page content. Overrides JsTimeout.</summary>
