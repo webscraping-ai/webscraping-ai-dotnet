@@ -13,8 +13,8 @@ public sealed class SerpLocationsRequest
     public string? Q { get; init; }
 
     /// <summary>
-    /// Maximum number of locations to return (1–10, default 10). Values below 1 throw
-    /// <see cref="System.ArgumentOutOfRangeException"/>; the server rejects values above 10 with a 400.
+    /// Maximum number of locations to return (default 10). Values below 1 throw
+    /// <see cref="System.ArgumentOutOfRangeException"/>; the server checks the upper limit.
     /// </summary>
     public int? Limit { get; init; }
 }

@@ -59,22 +59,22 @@ public sealed class SerpRequest
     public string? Uule { get; init; }
 
     /// <summary>
-    /// Latitude of the search origin in decimal degrees (-90 to 90). Requires <see cref="Lon"/>.
+    /// Latitude of the search origin in decimal degrees. Requires <see cref="Lon"/>.
     /// Sent as a plain decimal with at most 7 fractional digits. NaN or infinity throws
     /// <see cref="System.ArgumentOutOfRangeException"/>.
     /// </summary>
     public double? Lat { get; init; }
 
     /// <summary>
-    /// Longitude of the search origin in decimal degrees (-180 to 180). Requires <see cref="Lat"/>.
+    /// Longitude of the search origin in decimal degrees. Requires <see cref="Lat"/>.
     /// Sent as a plain decimal with at most 7 fractional digits. NaN or infinity throws
     /// <see cref="System.ArgumentOutOfRangeException"/>.
     /// </summary>
     public double? Lon { get; init; }
 
     /// <summary>
-    /// Radius in meters around <see cref="Location"/> or <see cref="Lat"/>/<see cref="Lon"/> (server range 1–1000).
-    /// Values below 1 throw <see cref="System.ArgumentOutOfRangeException"/>.
+    /// Radius in meters around <see cref="Location"/> or <see cref="Lat"/>/<see cref="Lon"/>. Values below 1
+    /// throw <see cref="System.ArgumentOutOfRangeException"/>; the server checks the upper limit (a 400, not billed).
     /// </summary>
     public int? Radius { get; init; }
 }

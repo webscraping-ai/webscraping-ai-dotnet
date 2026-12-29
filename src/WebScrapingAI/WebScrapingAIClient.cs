@@ -198,7 +198,7 @@ public sealed class WebScrapingAIClient : IDisposable
 
     // ---------- /serp/locations ----------
     /// <summary>
-    /// Looks up names for <see cref="SerpRequest.Location"/>: up to 10 matching locations, most
+    /// Looks up names for <see cref="SerpRequest.Location"/> and returns matching locations, most
     /// populous first. Pass a result's <see cref="SerpLocation.CanonicalName"/> (or
     /// <see cref="SerpLocation.Id"/>) as the location. Matches English names. Free, and needs no API key
     /// on the server (the client sends its key as usual).
@@ -206,7 +206,7 @@ public sealed class WebScrapingAIClient : IDisposable
     public async Task<IReadOnlyList<SerpLocation>> SerpLocationsAsync(SerpLocationsRequest? request = null, CancellationToken cancellationToken = default)
     {
         request ??= new SerpLocationsRequest();
-        // The server rejects a limit above 10 with a 400.
+        // The server checks the upper limit.
         if (request.Limit.HasValue && request.Limit.Value < 1)
             throw new ArgumentOutOfRangeException(nameof(request.Limit), request.Limit.Value, $"{nameof(request.Limit)} must be >= 1");
         var q = new QueryEncoder();
